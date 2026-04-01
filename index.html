@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frases de Reflexão com Edvanio D2</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    background: #111;
+    color: #00ffcc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cabeçalho */
+header {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    background: #000;
+    border-bottom: 2px solid #00ffcc;
+}
+
+h1 {
+    font-size: 20px;
+}
+
+/* Container */
+.container {
+    max-width: 500px;
+    width: 90%;
+    margin-top: 20px;
+}
+
+/* Caixa de frase */
+.frase {
+    background: #000;
+    border: 1px solid #00ffcc;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.frase:hover {
+    background: #002222;
+}
+
+/* Botão + */
+.add-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #00ffcc;
+    color: #000;
+    font-size: 30px;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+}
+
+/* Input modal */
+.modal {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #000;
+    padding: 20px;
+    border-top: 2px solid #00ffcc;
+}
+
+.modal input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+}
+
+.modal button {
+    padding: 10px;
+    background: #00ffcc;
+    border: none;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Frases de Reflexão com Edvanio D2</h1>
+</header>
+
+<div class="container" id="listaFrases"></div>
+
+<!-- Botão + -->
+<button class="add-btn" onclick="abrirModal()">+</button>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <input type="text" id="novaFrase" placeholder="Digite sua frase...">
+    <button onclick="adicionarFrase()">Adicionar</button>
+</div>
+
+<script>
+// Frases automáticas
+let frases = [
+"A vida muda quando você decide mudar.",
+"Nada é por acaso, tudo ensina algo.",
+"Quem insiste vence.",
+"A calma também é resposta.",
+"O esforço traz resultados.",
+"A fé move montanhas.",
+"Seja melhor que ontem.",
+"O sucesso começa na mente.",
+"Tudo tem seu tempo.",
+"A persistência muda tudo."
+];
+
+// Mostrar frases
+function mostrarFrases() {
+    let lista = document.getElementById("listaFrases");
+    lista.innerHTML = "";
+    
+    frases.forEach(f => {
+        let div = document.createElement("div");
+        div.className = "frase";
+        div.textContent = f;
+        lista.appendChild(div);
+    });
+}
+
+// Abrir modal
+function abrirModal() {
+    document.getElementById("modal").style.display = "block";
+}
+
+// Adicionar frase
+function adicionarFrase() {
+    let input = document.getElementById("novaFrase");
+    
+    if(input.value.trim() !== "") {
+        frases.unshift(input.value);
+        input.value = "";
+        document.getElementById("modal").style.display = "none";
+        mostrarFrases();
+    }
+}
+
+// Inicializar
+mostrarFrases();
+</script>
+
+</body>
+</html>
